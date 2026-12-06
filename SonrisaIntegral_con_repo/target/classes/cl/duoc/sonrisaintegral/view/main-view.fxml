@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefHeight="720" prefWidth="1280" spacing="12" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.sonrisaintegral.controller.MainController">
+    <padding>
+        <Insets bottom="16" left="16" right="16" top="16" />
+    </padding>
+
+    <Label styleClass="titulo" text="Sonrisa Integral — Atenciones odontológicas" />
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+        <!-- Formulario -->
+        <VBox minWidth="360" prefWidth="360" spacing="10" styleClass="panel-formulario">
+            <Label styleClass="subtitulo" text="Datos de la atención" />
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="110" />
+                    <ColumnConstraints hgrow="ALWAYS" />
+                </columnConstraints>
+                <Label text="Paciente" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <HBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <ComboBox fx:id="cbPaciente" maxWidth="Infinity" promptText="Seleccione" HBox.hgrow="ALWAYS" />
+                    <Button minWidth="-Infinity" onAction="#onRegistrarPaciente" styleClass="btn-secundario" text="Nuevo paciente…" />
+                </HBox>
+                <Label text="Tipo" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <ComboBox fx:id="cbTipo" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <Label text="Fecha" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <TextField fx:id="txtFecha" promptText="dd-mm-aaaa" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                <Label text="Profesional" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <TextField fx:id="txtProfesional" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                <Label text="Estado" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                <ComboBox fx:id="cbEstado" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            <rowConstraints>
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+            </rowConstraints>
+            </GridPane>
+
+            <Separator />
+            <Label styleClass="etiqueta-seccion" text="Datos Limpieza / Profilaxis" />
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="110" />
+                    <ColumnConstraints hgrow="ALWAYS" />
+                </columnConstraints>
+                <Label text="Cuadrantes (1 a 4)" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="txtCuadrantes" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            <rowConstraints>
+               <RowConstraints />
+            </rowConstraints>
+            </GridPane>
+            <CheckBox fx:id="chkFluor" text="Aplica flúor (+$6.000)" />
+
+            <Separator />
+            <Label styleClass="etiqueta-seccion" text="Datos Endodoncia / Restauración" />
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="110" />
+                    <ColumnConstraints hgrow="ALWAYS" />
+                </columnConstraints>
+                <Label text="Conductos (1 a 6)" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="txtConductos" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            <rowConstraints>
+               <RowConstraints />
+            </rowConstraints>
+            </GridPane>
+            <CheckBox fx:id="chkRadiografia" text="Radiografía periapical (+$12.000)" />
+
+            <Separator />
+            <HBox spacing="8">
+                <Button fx:id="btnRegistrar" defaultButton="true" onAction="#onRegistrar" prefWidth="130" styleClass="btn-primario" text="Registrar" />
+                <Button fx:id="btnCancelar" onAction="#onCancelar" styleClass="btn-secundario" text="Cancelar edición" />
+            </HBox>
+
+            <Label styleClass="texto-ayuda" text="Máximo 4 atenciones por paciente · 12 limpiezas y 8 endodoncias no cerradas." wrapText="true" />
+        </VBox>
+
+        <!-- Tabla -->
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <!-- Búsqueda en tiempo real: ambos criterios se combinan -->
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Label text="Buscar por código:" />
+                <TextField fx:id="txtBuscarCodigo" prefWidth="130" promptText="ODO-1024" />
+                <Label text="Buscar por paciente:" />
+                <TextField fx:id="txtBuscarNombre" prefWidth="180" promptText="Nombre o apellido" HBox.hgrow="SOMETIMES" />
+                <Button onAction="#onLimpiarBusqueda" styleClass="btn-secundario" text="Limpiar búsqueda" />
+            </HBox>
+            <!-- Mensajes de la búsqueda (los de operaciones van en lblMensaje) -->
+            <Label fx:id="lblBusqueda" maxWidth="Infinity" styleClass="mensaje" wrapText="true" />
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" prefWidth="90" text="Código" />
+                    <TableColumn fx:id="colPaciente" prefWidth="180" text="Paciente" />
+                    <TableColumn fx:id="colTipo" prefWidth="150" text="Tipo" />
+                    <TableColumn fx:id="colFecha" prefWidth="95" text="Fecha" />
+                    <TableColumn fx:id="colProfesional" prefWidth="145" text="Profesional" />
+                    <TableColumn fx:id="colEstado" prefWidth="105" text="Estado" />
+                    <TableColumn fx:id="colCosto" prefWidth="125" text="Costo estimado" />
+                </columns>
+            <columnResizePolicy>
+               <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+            </columnResizePolicy>
+            </TableView>
+            <HBox spacing="8">
+                <Button onAction="#onEditar" styleClass="btn-secundario" text="Editar" />
+                <Button onAction="#onEliminar" styleClass="btn-peligro" text="Eliminar" />
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <!-- Área de mensajes -->
+    <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" styleClass="mensaje" wrapText="true" />
+</VBox>

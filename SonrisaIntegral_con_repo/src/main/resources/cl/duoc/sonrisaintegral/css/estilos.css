@@ -1,0 +1,375 @@
+/*
+ * Hoja de estilos de Sonrisa Integral (CSS de JavaFX).
+ * Tema de clínica odontológica: turquesa clínico sobre fondos claros.
+ * Se aplica a todas las vistas con la clase util.Estilos.
+ */
+
+/* ------------------------------------------------------------------ paleta
+ * Looked-up colors: se definen una sola vez y el resto de las reglas los usa
+ * por nombre. Se declaran también en .dialog-pane porque, en un Alert, la hoja
+ * se agrega al DialogPane, que no es la raíz (.root) de la escena del diálogo.
+ */
+.root,
+.dialog-pane {
+    -color-primario: #0f766e;
+    -color-primario-hover: #115e59;
+    -color-primario-suave: #e6f4f3;
+    -color-fondo: #f5f9fb;
+    -color-superficie: #ffffff;
+    -color-borde: #cfdde3;
+    -color-texto: #1f2d3d;
+    -color-texto-suave: #5b6b7a;
+    -color-exito: #1e6b4a;
+    -color-exito-fondo: #e8f6ef;
+    -color-info: #1f4e79;
+    -color-info-fondo: #eaf2fa;
+    -color-error: #b42318;
+    -color-error-fondo: #fdecea;
+
+    /* Colores de estado de la atención (fondo suave + franja lateral). */
+    -estado-agendada: #2563eb;
+    -estado-agendada-fondo: #eef4fe;
+    -estado-en-atencion: #d97706;
+    -estado-en-atencion-fondo: #fff6e5;
+    -estado-alta-clinica: #16a34a;
+    -estado-alta-clinica-fondo: #ecf8f0;
+    -estado-cerrada: #94a3b8;
+    -estado-cerrada-fondo: #f1f4f7;
+
+    /* Fuente y colores base que usan todos los controles (modena). */
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial;
+    -fx-font-size: 13px;
+    -fx-text-fill: -color-texto;
+    -fx-text-base-color: -color-texto;
+    -fx-dark-text-color: -color-texto;
+    -fx-accent: -color-primario;
+    -fx-focus-color: -color-primario;
+    -fx-faint-focus-color: derive(-color-primario, 85%);
+}
+
+/* Fondo de las ventanas (la del diálogo se define más abajo). */
+.root {
+    -fx-background-color: -color-fondo;
+}
+
+/* ------------------------------------------------------------------ textos */
+
+/* Título principal de la ventana. */
+.titulo {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-primario;
+}
+
+/* Encabezado de un bloque (por ejemplo, «Datos de la atención»). */
+.subtitulo {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-texto;
+}
+
+/* Encabezado de una sección dentro del formulario. */
+.etiqueta-seccion {
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-texto;
+}
+
+/* Texto de ayuda o aclaraciones. */
+.texto-ayuda {
+    -fx-font-size: 11px;
+    -fx-text-fill: -color-texto-suave;
+}
+
+/* ------------------------------------------------------------------ paneles */
+
+/* Tarjeta blanca que agrupa el formulario de la atención. El ancho suma el
+ * padding a los 360px del FXML para no estrechar los campos. */
+.panel-formulario {
+    -fx-min-width: 390;
+    -fx-pref-width: 390;
+    -fx-background-color: -color-superficie;
+    -fx-background-radius: 8;
+    -fx-border-color: -color-borde;
+    -fx-border-radius: 8;
+    -fx-padding: 14;
+}
+
+/* Separadores entre secciones del formulario. */
+.separator .line {
+    -fx-border-color: -color-borde;
+}
+
+/* ------------------------------------------------------------------ campos
+ * Dos capas de fondo: la exterior hace de borde y la interior es el relleno.
+ * Al recibir el foco, la capa exterior toma el color primario y se ensancha.
+ */
+.text-field,
+.combo-box {
+    -fx-background-color: -color-borde, -color-superficie;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 5, 4;
+    -fx-prompt-text-fill: -color-texto-suave;
+}
+
+.text-field:focused,
+.combo-box:focused {
+    -fx-background-color: -color-primario, -color-superficie;
+    -fx-background-insets: 0, 2;
+}
+
+/* Casilla de la CheckBox con el mismo borde que los campos. */
+.check-box > .box {
+    -fx-background-color: -color-borde, -color-superficie;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 5, 4;
+}
+
+.check-box:focused > .box {
+    -fx-background-color: -color-primario, -color-superficie;
+    -fx-background-insets: 0, 2;
+}
+
+.check-box:selected > .box > .mark {
+    -fx-background-color: -color-primario;
+}
+
+/* Lista desplegable del ComboBox: elemento resaltado en turquesa. */
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:hover,
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected {
+    -fx-background-color: -color-primario;
+    -fx-text-fill: white;
+}
+
+/* Campos deshabilitados (RF6: los del tipo no elegido) claramente inactivos. */
+.text-field:disabled,
+.combo-box:disabled {
+    -fx-opacity: 0.55;
+    -fx-background-color: -color-borde, -color-fondo;
+}
+
+.check-box:disabled {
+    -fx-opacity: 0.55;
+}
+
+.check-box:disabled > .box {
+    -fx-background-color: -color-borde, -color-fondo;
+}
+
+/* ------------------------------------------------------------------ botones */
+
+/* Botón base neutro. */
+.button {
+    -fx-background-color: -color-borde, -color-superficie;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 6, 5;
+    -fx-padding: 6 14 6 14;
+    -fx-text-fill: -color-texto;
+    -fx-cursor: hand;
+}
+
+.button:focused {
+    -fx-background-color: -color-primario, -color-superficie;
+    -fx-background-insets: 0, 2;
+}
+
+.button:hover,
+.button:pressed {
+    -fx-background-color: -color-primario, -color-primario-suave;
+}
+
+/* Acción principal: fondo turquesa y texto blanco. */
+.btn-primario,
+.btn-primario:focused {
+    -fx-background-color: -color-primario-hover, -color-primario;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.btn-primario:focused {
+    -fx-background-insets: 0, 2;
+}
+
+.btn-primario:hover,
+.btn-primario:pressed {
+    -fx-background-color: -color-primario-hover, -color-primario-hover;
+}
+
+/* Acción secundaria: contorno y texto turquesa. */
+.btn-secundario,
+.btn-secundario:focused {
+    -fx-background-color: -color-primario, -color-superficie;
+    -fx-text-fill: -color-primario;
+}
+
+.btn-secundario:hover,
+.btn-secundario:pressed {
+    -fx-background-color: -color-primario, -color-primario-suave;
+}
+
+/* Acción destructiva (eliminar): contorno rojo; relleno rojo al pasar el mouse. */
+.btn-peligro,
+.btn-peligro:focused {
+    -fx-background-color: -color-error, -color-superficie;
+    -fx-text-fill: -color-error;
+}
+
+.btn-peligro:hover,
+.btn-peligro:pressed {
+    -fx-background-color: -color-error, -color-error;
+    -fx-text-fill: white;
+}
+
+/* Cualquier botón deshabilitado (por ejemplo, «Cancelar edición»). */
+.button:disabled {
+    -fx-opacity: 0.5;
+}
+
+/* ------------------------------------------------------------------ tabla */
+
+/* Contenedor de la tabla: tarjeta blanca con borde redondeado. */
+.table-view {
+    -fx-background-color: -color-superficie;
+    -fx-background-radius: 6;
+    -fx-border-color: -color-borde;
+    -fx-border-radius: 6;
+    -fx-padding: 1;
+    -fx-table-cell-border-color: -color-borde;
+}
+
+.table-view:focused {
+    -fx-border-color: -color-primario;
+}
+
+/* Encabezados de columna. */
+.table-view .column-header-background,
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: -color-primario-suave;
+}
+
+.table-view .column-header {
+    -fx-border-color: transparent -color-borde -color-borde transparent;
+    -fx-border-width: 0 1 1 0;
+}
+
+.table-view .column-header .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-texto;
+}
+
+/* Texto que se muestra cuando la tabla no tiene filas. */
+.table-view .placeholder .label {
+    -fx-text-fill: -color-texto-suave;
+}
+
+/* Filas: línea inferior + relleno; las impares con un tono muy leve. */
+.table-row-cell {
+    -fx-background-color: -color-borde, -color-superficie;
+    -fx-background-insets: 0, 0 0 1 0;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: -color-borde, -color-fondo;
+}
+
+.table-row-cell .table-cell {
+    -fx-text-fill: -color-texto;
+}
+
+/* Estado de la atención (variante I2): fondo suave y franja lateral de 4px. */
+.table-row-cell.estado-agendada {
+    -fx-background-color: -color-borde, -estado-agendada-fondo;
+    -fx-border-color: transparent transparent transparent -estado-agendada;
+    -fx-border-width: 0 0 0 4;
+}
+
+.table-row-cell.estado-en-atencion {
+    -fx-background-color: -color-borde, -estado-en-atencion-fondo;
+    -fx-border-color: transparent transparent transparent -estado-en-atencion;
+    -fx-border-width: 0 0 0 4;
+}
+
+.table-row-cell.estado-alta-clinica {
+    -fx-background-color: -color-borde, -estado-alta-clinica-fondo;
+    -fx-border-color: transparent transparent transparent -estado-alta-clinica;
+    -fx-border-width: 0 0 0 4;
+}
+
+.table-row-cell.estado-cerrada {
+    -fx-background-color: -color-borde, -estado-cerrada-fondo;
+    -fx-border-color: transparent transparent transparent -estado-cerrada;
+    -fx-border-width: 0 0 0 4;
+}
+
+.table-row-cell.estado-cerrada .table-cell {
+    -fx-text-fill: -color-texto-suave;
+}
+
+/* Fila seleccionada. En JavaFX las pseudoclases (:selected) no suman tanta
+ * especificidad como una clase, por eso el selector incluye .table-view: así
+ * gana a las reglas de estado y la selección siempre se distingue. Conserva la
+ * franja lateral del estado. */
+.table-view .table-row-cell:filled:selected {
+    -fx-background-color: -color-primario-hover, -color-primario;
+}
+
+.table-view .table-row-cell:filled:selected .table-cell {
+    -fx-text-fill: white;
+}
+
+/* ------------------------------------------------------------------ mensajes
+ * .mensaje solo define el espacio interno: sin fondo ni borde, para que un
+ * Label vacío no muestre un recuadro. El color lo agrega la clase de tipo.
+ */
+.mensaje {
+    -fx-padding: 8 10 8 10;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-wrap-text: true;
+}
+
+.mensaje-exito {
+    -fx-background-color: -color-exito-fondo;
+    -fx-border-color: derive(-color-exito, 55%);
+    -fx-text-fill: -color-exito;
+}
+
+.mensaje-info {
+    -fx-background-color: -color-info-fondo;
+    -fx-border-color: derive(-color-info, 60%);
+    -fx-text-fill: -color-info;
+}
+
+.mensaje-error {
+    -fx-background-color: -color-error-fondo;
+    -fx-border-color: derive(-color-error, 55%);
+    -fx-text-fill: -color-error;
+}
+
+/* ------------------------------------------------------------------ diálogos */
+
+/* Alert de confirmación: superficie blanca y encabezado turquesa suave. */
+.dialog-pane {
+    -fx-background-color: -color-superficie;
+}
+
+.dialog-pane > .header-panel {
+    -fx-background-color: -color-primario-suave;
+    -fx-border-color: transparent transparent -color-borde transparent;
+}
+
+.dialog-pane > .header-panel .label {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-text-fill: -color-texto;
+}
+
+.dialog-pane > .content.label {
+    -fx-text-fill: -color-texto;
+}
+
+/* Botones del diálogo: mismas reglas de .button (ya son .button); aquí solo
+ * se separa la barra de botones del contenido. */
+.dialog-pane > .button-bar > .container {
+    -fx-padding: 4 0 0 0;
+}
