@@ -1,0 +1,12 @@
+/home/mvrttin999/Descargas/SonrisaIntegral/src/main/java/cl/duoc/sonrisaintegral/App.java
+/home/mvrttin999/Descargas/SonrisaIntegral/src/main/java/cl/duoc/sonrisaintegral/Launcher.java
+/home/mvrttin999/Descargas/SonrisaIntegral/src/main/java/cl/duoc/sonrisaintegral/conexion/ConexionBD.java
+/home/mvrttin999/Descargas/SonrisaIntegral/src/main/java/cl/duoc/sonrisaintegral/controller/MainController.java
+/home/mvrttin999/Descargas/SonrisaIntegral/src/main/java/cl/duoc/sonrisaintegral/dao/AtencionDAO.java
+/home/mvrttin999/Descargas/SonrisaIntegral/src/main/java/cl/duoc/sonrisaintegral/dao/AtencionJdbcDAO.java
+/home/mvrttin999/Descargas/SonrisaIntegral/src/main/java/cl/duoc/sonrisaintegral/dao/PersistenciaException.java
+/home/mvrttin999/Descargas/SonrisaIntegral/src/main/java/cl/duoc/sonrisaintegral/model/Arancelable.java
+/home/mvrttin999/Descargas/SonrisaIntegral/src/main/java/cl/duoc/sonrisaintegral/model/Atencion.java
+/home/mvrttin999/Descargas/SonrisaIntegral/src/main/java/cl/duoc/sonrisaintegral/model/EndodonciaRestauracion.java
+/home/mvrttin999/Descargas/SonrisaIntegral/src/main/java/cl/duoc/sonrisaintegral/model/LimpiezaProfilaxis.java
+/home/mvrttin999/Descargas/SonrisaIntegral/src/main/java/cl/duoc/sonrisaintegral/model/Paciente.java

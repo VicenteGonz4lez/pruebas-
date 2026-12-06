@@ -1,0 +1,42 @@
+SONRISA INTEGRAL - PROYECTO DE ATENCIONES ODONTOLÓGICAS
+========================================================
+
+Ejecución: clase cl.duoc.sonrisaintegral.Launcher (o mvn javafx:run).
+
+
+BASE DE DATOS (MySQL 8)
+-----------------------
+1. Ejecuta completo el script scripts/sonrisaintegral_mysql.sql.
+   Crea la base sonrisaintegral, las tablas y datos de ejemplo.
+2. Revisa URL, USUARIO y CLAVE en:
+   src/main/java/cl/duoc/sonrisaintegral/conexion/ConexionBD.java
+3. Los pacientes de ejemplo vienen en el script. También puedes registrar
+   uno nuevo desde la barra inferior de la ventana.
+
+
+ESTRUCTURA
+----------
+cl.duoc.sonrisaintegral
+  Launcher, App              Inicio de la aplicación.
+  model/                     Atencion (abstracta), LimpiezaProfilaxis,
+                             EndodonciaRestauracion, Arancelable y Paciente.
+  dao/                       AtencionDAO, AtencionJdbcDAO y
+                             PersistenciaException.
+  conexion/ConexionBD        Datos de conexión a MySQL: COMPLETAR si es necesario.
+  controller/MainController  Eventos, formulario y tabla.
+resources/cl/duoc/sonrisaintegral/view
+  main-view.fxml             Ventana principal.
+scripts/
+  sonrisaintegral_mysql.sql  Script de la base de datos.
+
+
+REGLAS PRINCIPALES
+------------------
+- Código de atención: ODO- seguido de cuatro dígitos (ej.: ODO-1024).
+  Es autoincremental (lo genera la base de datos al registrar) y solo se
+  puede modificar al editar una atención.
+- Estados en orden: Agendada, En atención, Alta clínica, Cerrada.
+- Limpieza: $28.000 por cuadrante + $6.000 si aplica flúor.
+- Endodoncia: $55.000 + $18.000 por conducto + $12.000 si requiere radiografía.
+- Máximo 4 atenciones por paciente.
+- Máximo 12 limpiezas y 8 endodoncias no cerradas.
